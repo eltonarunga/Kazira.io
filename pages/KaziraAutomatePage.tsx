@@ -4,7 +4,7 @@ import { motion } from 'framer-motion';
 import { ArrowRight, Workflow, BarChart3, Stethoscope, Building2, MessagesSquare, ExternalLink } from 'lucide-react';
 import Button from '../components/common/Button';
 import Card from '../components/common/Card';
-import { CLINICAL_INTELLIGENCE_URL } from '../constants';
+import { CLINICAL_INTELLIGENCE_URL, JOTFORM_UPDATES_URL } from '../constants';
 
 const KaziraAutomatePage = () => {
   const deliverables = [
@@ -22,7 +22,7 @@ const KaziraAutomatePage = () => {
               <span className="inline-block py-1 px-3 rounded-full bg-gold/10 text-gold border border-gold/20 font-mono text-xs uppercase tracking-widest mb-6">Kazira Systems & Intelligence · KarizaX</span>
               <h1 className="text-4xl md:text-6xl font-serif tracking-tight mb-6 text-black">Intelligent systems for better-run organisations.</h1>
               <p className="text-xl md:text-2xl text-black/55 mb-10 font-light leading-relaxed">We help SMEs and healthcare organisations connect their systems, automate routine work and turn operational information into decisions and measurable improvements.</p>
-              <a href="https://form.jotform.com/260052273727050" target="_blank" rel="noopener noreferrer"><Button size="lg" variant="gold" className="w-full sm:w-auto text-lg px-8 py-4">Discuss your workflow <ArrowRight className="ml-2 w-5 h-5 inline" /></Button></a>
+              <a href={JOTFORM_UPDATES_URL} target="_blank" rel="noopener noreferrer"><Button size="lg" variant="gold" className="w-full sm:w-auto text-lg px-8 py-4">Discuss your workflow <ArrowRight className="ml-2 w-5 h-5 inline" /></Button></a>
               <p className="text-xs text-black/40 mt-5">We assess the process first, then recommend the right level of automation.</p>
             </motion.div>
           </div>
@@ -87,13 +87,7 @@ const KaziraAutomatePage = () => {
           <div className="max-w-3xl mx-auto text-center mb-14"><span className="font-mono text-gold text-xs uppercase tracking-widest">Sector applications</span><h2 className="text-3xl md:text-4xl font-serif mt-4 mb-5">Built around real operating environments.</h2><p className="text-lg text-black/55 font-light">Choose your operating environment to explore relevant workflows and outcomes.</p></div>
           <div className="grid md:grid-cols-2 gap-8">
             <Link to="/automate/sme" className="group block rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"><Card className="p-8 md:p-10 h-full transition-colors group-hover:border-gold/50 flex flex-col justify-between"><div><Building2 className="w-8 h-8 text-gold mb-6" /><h3 className="text-2xl font-serif mb-4">SMEs and growing businesses</h3><p className="text-black/55 font-light leading-relaxed mb-5">Explore lead capture, customer workflows, quotations, invoicing administration, task routing, inventory visibility and management reporting.</p></div><span className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-gold mt-4">Explore SME solutions <ArrowRight className="w-4 h-4" /></span></Card></Link>
-            <div className="flex flex-col gap-4">
-              <Link to="/automate/healthcare" className="group block rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-gold flex-1"><Card className="p-8 md:p-10 h-full transition-colors group-hover:border-gold/50 flex flex-col justify-between"><div><Stethoscope className="w-8 h-8 text-gold mb-6" /><h3 className="text-2xl font-serif mb-4">Clinics and healthcare organisations</h3><p className="text-black/55 font-light leading-relaxed mb-5">Explore appointment and recall coordination, patient communication, administrative documentation, stock monitoring and service reporting.</p></div><span className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-gold mt-4">Explore healthcare workflows <ArrowRight className="w-4 h-4" /></span></Card></Link>
-              <a href={CLINICAL_INTELLIGENCE_URL} target="_blank" rel="noopener noreferrer" className="p-4 rounded-xl border border-gold/30 bg-gold/5 hover:bg-gold/10 transition-colors flex items-center justify-between text-xs font-mono uppercase tracking-widest text-black group">
-                <span className="flex items-center gap-2"><span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />Live MVP: Kazira Clinical Intelligence</span>
-                <span className="text-gold group-hover:translate-x-0.5 transition-transform inline-flex items-center gap-1">Launch <ExternalLink className="w-3.5 h-3.5" /></span>
-              </a>
-            </div>
+            <Link to="/automate/healthcare" className="group block rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"><Card className="p-8 md:p-10 h-full transition-colors group-hover:border-gold/50 flex flex-col justify-between"><div><Stethoscope className="w-8 h-8 text-gold mb-6" /><h3 className="text-2xl font-serif mb-4">Clinics and healthcare organisations</h3><p className="text-black/55 font-light leading-relaxed mb-5">Explore appointment and recall coordination, patient communication, administrative documentation, stock monitoring and service reporting.</p></div><span className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-gold mt-4">Explore healthcare workflows <ArrowRight className="w-4 h-4" /></span></Card></Link>
           </div>
         </div>
       </section>
@@ -112,7 +106,7 @@ const KaziraAutomatePage = () => {
           <MessagesSquare className="w-8 h-8 text-gold mx-auto mb-6" />
           <h2 className="text-3xl md:text-4xl font-serif mb-6">Bring us one process that needs to work better.</h2>
           <p className="text-lg text-white/60 font-light mb-10 max-w-2xl mx-auto">We will help you assess the opportunity and identify a practical first automation project.</p>
-          <a href="https://form.jotform.com/260052273727050" target="_blank" rel="noopener noreferrer"><Button size="lg" variant="gold" className="px-8 py-4 text-lg">Start a conversation</Button></a>
+          <a href={JOTFORM_UPDATES_URL} target="_blank" rel="noopener noreferrer"><Button size="lg" variant="gold" className="px-8 py-4 text-lg">Start a conversation</Button></a>
         </div>
       </section>
     </div>

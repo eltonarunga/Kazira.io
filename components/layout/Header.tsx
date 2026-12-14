@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, ExternalLink } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import { NAV_ITEMS } from '../../constants';
 import { NavItem } from '../../types';
 import Button from '../common/Button';
@@ -24,7 +24,7 @@ const Header = () => {
     setIsMobileMenuOpen(false);
     if (!isPageLink && href.startsWith('#')) {
       e.preventDefault();
-      if (location.pathname !== '/' && location.pathname !== '/home') {
+      if (location.pathname !== '/') {
         navigate('/', { state: { scrollTo: href.substring(1) } });
       } else {
         document.getElementById(href.substring(1))?.scrollIntoView({ behavior: 'smooth' });
@@ -36,22 +36,6 @@ const Header = () => {
     const desktopClass = `text-black/70 hover:text-gold transition-colors duration-200 font-sans text-xs tracking-widest uppercase inline-flex items-center gap-1`;
     const mobileClass = `flex items-center justify-between px-4 py-3 text-sm font-sans tracking-widest uppercase text-black/80 hover:text-gold hover:bg-black/5 transition-colors`;
     const className = isMobile ? mobileClass : desktopClass;
-
-    if (item.isExternal) {
-      return (
-        <a
-          key={item.name}
-          href={item.href}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={className}
-          onClick={() => setIsMobileMenuOpen(false)}
-        >
-          <span>{item.name}</span>
-          <ExternalLink className="w-3 h-3 opacity-50" />
-        </a>
-      );
-    }
     
     if (item.isPageLink) {
       return (

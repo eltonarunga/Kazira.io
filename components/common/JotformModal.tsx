@@ -9,42 +9,23 @@ export interface JotformModalProps {
   title?: string;
   subtitle?: string;
   formUrl?: string;
-  initialType?: 'update' | 'benchmark' | 'consultation' | string;
 }
 
 export const JotformModal: React.FC<JotformModalProps> = ({
   isOpen,
   onClose,
-  title,
-  subtitle,
+  title = 'Stay Connected',
+  subtitle = 'Get company updates, research and new product news from Kazira.io.',
   formUrl = JOTFORM_UPDATES_URL,
-  initialType = 'update',
 }) => {
   const [isLoading, setIsLoading] = useState(true);
 
-  // Derive contextual title and subtitle if not provided explicitly
-  const resolvedTitle = title || (
-    initialType === 'benchmark'
-      ? "Subscribe to K-AARB Benchmark Drops"
-      : initialType === 'consultation'
-      ? "Request Consultation"
-      : "Stay Connected"
-  );
-
-  const resolvedSubtitle = subtitle || (
-    initialType === 'benchmark'
-      ? "Receive direct alerts when new benchmark results, cohort evaluations, and model transcripts are published."
-      : initialType === 'consultation'
-      ? "Talk to our team about AI strategy, workflow automation and larger deployments."
-      : "Get company updates, research and new product news from Kazira.io."
-  );
-
   return (
-    <Modal isOpen={isOpen} onClose={onClose} title={resolvedTitle} maxWidthClassName="max-w-2xl">
+    <Modal isOpen={isOpen} onClose={onClose} title={title} maxWidthClassName="max-w-2xl">
       <div className="w-full flex flex-col">
-        {resolvedSubtitle && (
+        {subtitle && (
           <p className="text-sm text-black/60 mb-4 font-light leading-relaxed">
-            {resolvedSubtitle}
+            {subtitle}
           </p>
         )}
 
@@ -60,7 +41,7 @@ export const JotformModal: React.FC<JotformModalProps> = ({
 
           <iframe
             src={formUrl}
-            title={resolvedTitle}
+            title={title}
             referrerPolicy="strict-origin-when-cross-origin"
             className="w-full h-full border-none"
             onLoad={() => setIsLoading(false)}

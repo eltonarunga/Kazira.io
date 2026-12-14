@@ -1,15 +1,9 @@
 import React from 'react';
 import { Shield } from 'lucide-react';
+import LegalPageLayout from '../components/layout/LegalPageLayout';
 
 const PrivacyPolicy = () => (
-  <div className="min-h-screen bg-white py-16 px-4 sm:px-6 lg:px-8">
-    <div className="max-w-4xl mx-auto bg-gray-50 rounded-2xl shadow-xl border border-gray-200 p-8 md:p-12">
-      <div className="flex items-center space-x-4 mb-8">
-        <Shield className="w-10 h-10 text-gold" />
-        <h1 className="text-3xl md:text-4xl font-serif text-black">Privacy Policy</h1>
-      </div>
-      <div className="prose max-w-none text-black/70 space-y-6 font-light">
-        <p className="text-sm text-black/40 font-mono tracking-wider uppercase">Last reviewed: 17 November 2026</p>
+  <LegalPageLayout icon={Shield} title="Privacy Policy" metaLabel="Last reviewed: 17 November 2026">
         <section>
           <h2 className="text-2xl font-serif text-black mt-8 mb-4">1. Scope and data controller</h2>
           <p>This notice covers the public Kazira.io corporate website and its enquiry form. Kazira LLC is the data controller, as identified by Kazira. This notice does not automatically cover separate products or services reached through links on this website; those services may have their own operators and privacy notices.</p>
@@ -47,9 +41,7 @@ const PrivacyPolicy = () => (
           <h2 className="text-2xl font-serif text-black mt-8 mb-4">8. Changes to this notice</h2>
           <p>This notice will be revised when Kazira confirms the remaining provider settings and operational privacy contact details. The review date above indicates when this version was prepared.</p>
         </section>
-      </div>
-    </div>
-  </div>
+  </LegalPageLayout>
 );
 
 export default PrivacyPolicy;

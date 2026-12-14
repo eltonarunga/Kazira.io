@@ -1,17 +1,10 @@
 import React from 'react';
 import { ShieldAlert, Scale } from 'lucide-react';
+import LegalPageLayout from '../components/layout/LegalPageLayout';
 
 const TermsOfService = () => {
   return (
-    <div className="min-h-screen bg-white py-16 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-4xl mx-auto bg-gray-50 rounded-2xl shadow-xl border border-gray-200 p-8 md:p-12">
-        <div className="flex items-center space-x-4 mb-8">
-          <Scale className="w-10 h-10 text-gold" />
-          <h1 className="text-3xl md:text-4xl font-serif text-black">Terms of Service</h1>
-        </div>
-        
-        <div className="prose  max-w-none text-black/70 space-y-6 font-light">
-          <p className="text-sm text-black/40 font-mono tracking-wider uppercase">Last Updated: March 2026</p>
+    <LegalPageLayout icon={Scale} title="Terms of Service" metaLabel="Last Updated: March 2026">
           
           <section>
             <h2 className="text-2xl font-serif text-black mt-8 mb-4">1. Acceptance of Terms</h2>
@@ -62,9 +55,7 @@ const TermsOfService = () => {
               Kazira and its affiliates shall not be liable for any indirect, incidental, special, consequential, or punitive damages resulting from your use of or inability to use the service.
             </p>
           </section>
-        </div>
-      </div>
-    </div>
+    </LegalPageLayout>
   );
 };
 

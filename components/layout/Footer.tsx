@@ -1,6 +1,14 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { KAARB_URL, JOB_SCANNER_URL, DENTMATCH_KE_URL } from '../../constants';
+import {
+  DENTMATCH_KE_URL,
+  DENTSIDE_REMOTE_URL,
+  JINOX_URL,
+  JOB_SCANNER_URL,
+  JOTFORM_UPDATES_URL,
+  KAARB_URL,
+  KAZIX_URL,
+} from '../../constants';
 import { ExternalLink } from 'lucide-react';
 import Logo from '../common/Logo';
 
@@ -28,9 +36,9 @@ const Footer = () => (
         <div>
           <h3 className="font-mono text-xs text-black uppercase tracking-widest mb-8">Products & initiatives</h3>
           <ul className="space-y-4 text-sm font-light">
-            <li><a href="https://kazixfrontend.vercel.app/" target="_blank" rel="noopener noreferrer" className="hover:text-gold transition-colors">KaziX marketplace <ExternalLink className="inline w-3 h-3 ml-1" /></a></li>
-            <li><a href="https://dentside-remote.onrender.com/" target="_blank" rel="noopener noreferrer" className="hover:text-gold transition-colors">Dentside Remote <ExternalLink className="inline w-3 h-3 ml-1" /></a></li>
-            <li><a href="https://jino-x.vercel.app/" target="_blank" rel="noopener noreferrer" className="hover:text-gold transition-colors">JinoX AI <ExternalLink className="inline w-3 h-3 ml-1" /></a></li>
+            <li><a href={KAZIX_URL} target="_blank" rel="noopener noreferrer" className="hover:text-gold transition-colors">KaziX marketplace <ExternalLink className="inline w-3 h-3 ml-1" /></a></li>
+            <li><a href={DENTSIDE_REMOTE_URL} target="_blank" rel="noopener noreferrer" className="hover:text-gold transition-colors">Dentside Remote <ExternalLink className="inline w-3 h-3 ml-1" /></a></li>
+            <li><a href={JINOX_URL} target="_blank" rel="noopener noreferrer" className="hover:text-gold transition-colors">JinoX AI <ExternalLink className="inline w-3 h-3 ml-1" /></a></li>
             <li><a href={DENTMATCH_KE_URL} target="_blank" rel="noopener noreferrer" className="hover:text-gold transition-colors">DentMatch KE <ExternalLink className="inline w-3 h-3 ml-1" /></a></li>
             <li><a href={JOB_SCANNER_URL} target="_blank" rel="noopener noreferrer" className="hover:text-gold transition-colors">Job Disruption Scanner <ExternalLink className="inline w-3 h-3 ml-1" /></a></li>
             <li><a href={KAARB_URL} target="_blank" rel="noopener noreferrer" className="hover:text-gold transition-colors">K-AARB <span className="text-black/35">(independent)</span></a></li>
@@ -41,7 +49,7 @@ const Footer = () => (
           <h3 className="font-mono text-xs text-black uppercase tracking-widest mb-8">Company</h3>
           <ul className="space-y-4 text-sm font-light">
             <li><Link to="/" className="hover:text-gold transition-colors">Home</Link></li>
-            <li><a href="https://form.jotform.com/260052273727050" target="_blank" rel="noopener noreferrer" className="hover:text-gold transition-colors">Get in touch</a></li>
+            <li><a href={JOTFORM_UPDATES_URL} target="_blank" rel="noopener noreferrer" className="hover:text-gold transition-colors">Get in touch</a></li>
             <li><Link to="/terms" className="hover:text-gold transition-colors">Terms of Service</Link></li>
             <li><Link to="/privacy" className="hover:text-gold transition-colors">Privacy Policy</Link></li>
           </ul>

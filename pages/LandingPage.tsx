@@ -7,7 +7,16 @@ import {
 } from 'lucide-react';
 import Button from '../components/common/Button';
 import JotformModal from '../components/common/JotformModal';
-import { KAARB_URL, KAZIRA_LEARN_URL, JOB_SCANNER_URL, CLINICAL_INTELLIGENCE_URL, DENTMATCH_KE_URL } from '../constants';
+import {
+  CLINICAL_INTELLIGENCE_URL,
+  DENTMATCH_KE_URL,
+  DENTSIDE_REMOTE_URL,
+  JINOX_URL,
+  JOB_SCANNER_URL,
+  KAARB_URL,
+  KAZIRA_LEARN_URL,
+  KAZIX_URL,
+} from '../constants';
 
 const LandingPage = () => {
   const [isConsultationModalOpen, setIsConsultationModalOpen] = useState(false);
@@ -23,10 +32,10 @@ const LandingPage = () => {
   ];
 
   const ventures = [
-    { name: 'KaziX', category: 'Skilled labour marketplace', description: 'A marketplace that connects customers and businesses with skilled workers.', href: 'https://kazixfrontend.vercel.app/', status: 'Marketplace' },
-    { name: 'Dentside Remote', category: 'Remote dental care', description: 'Remote dental care that connects patients with dentists for consultations and support.', href: 'https://dentside-remote.onrender.com/', status: 'Product' },
-    { name: 'JinoX AI', category: 'Healthcare AI', description: 'A healthcare AI product we are developing.', href: 'https://jino-x.vercel.app/', status: 'Product initiative' },
-    { name: 'DentMatch KE', category: 'Dental jobs marketplace', description: 'A platform connecting dental professionals with career opportunities.', href: DENTMATCH_KE_URL, status: 'Product' },
+    { name: 'KaziX', category: 'Skilled labour marketplace', description: 'A marketplace that connects customers and businesses with skilled workers.', href: KAZIX_URL },
+    { name: 'Dentside Remote', category: 'Remote dental care', description: 'Remote dental care that connects patients with dentists for consultations and support.', href: DENTSIDE_REMOTE_URL },
+    { name: 'JinoX AI', category: 'Healthcare AI', description: 'A healthcare AI product we are developing.', href: JINOX_URL },
+    { name: 'DentMatch KE', category: 'Dental jobs marketplace', description: 'A platform connecting dental professionals with career opportunities.', href: DENTMATCH_KE_URL },
   ];
 
   const deliverySteps = [
@@ -154,7 +163,7 @@ const LandingPage = () => {
                 <span className="font-mono text-[10px] uppercase tracking-widest text-gold">{item.category}</span>
                 <h3 className="text-xl font-serif mt-3 mb-3">{item.name}</h3>
                 <p className="text-sm text-white/60 font-light leading-relaxed mb-5">{item.description}</p>
-                {item.href ? <a href={item.href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-gold hover:text-white">Visit product <ExternalLink className="w-3 h-3" /></a> : <span className="text-xs font-mono uppercase tracking-widest text-white/40">{item.status}</span>}
+                <a href={item.href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-gold hover:text-white">Visit product <ExternalLink className="w-3 h-3" /></a>
               </article>
             ))}
           </div>

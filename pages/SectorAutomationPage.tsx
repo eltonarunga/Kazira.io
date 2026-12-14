@@ -2,7 +2,7 @@ import React from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, Workflow, BarChart3, CheckCircle2, ExternalLink } from 'lucide-react';
 import Button from '../components/common/Button';
-import { CLINICAL_INTELLIGENCE_URL } from '../constants';
+import { CLINICAL_INTELLIGENCE_URL, JOTFORM_UPDATES_URL } from '../constants';
 
 const sectorContent = {
   sme: {
@@ -69,7 +69,7 @@ const SectorAutomationPage = () => {
             <h1 className="text-4xl md:text-6xl font-serif font-light tracking-tight leading-tight mt-5 mb-7">{content.title}</h1>
             <p className="text-xl text-black/60 font-light leading-relaxed max-w-3xl mb-9">{content.intro}</p>
             <div className="flex flex-wrap gap-4">
-              <a href="https://form.jotform.com/260052273727050" target="_blank" rel="noopener noreferrer"><Button size="lg" variant="gold">Discuss your organisation <ArrowRight className="inline w-4 h-4 ml-2" /></Button></a>
+              <a href={JOTFORM_UPDATES_URL} target="_blank" rel="noopener noreferrer"><Button size="lg" variant="gold">Discuss your organisation <ArrowRight className="inline w-4 h-4 ml-2" /></Button></a>
               {sector === 'healthcare' && (
                 <a href={CLINICAL_INTELLIGENCE_URL} target="_blank" rel="noopener noreferrer">
                   <Button size="lg" variant="outline" className="border-gold text-gold hover:bg-gold/10">
@@ -130,7 +130,7 @@ const SectorAutomationPage = () => {
           <span className="font-mono text-xs uppercase tracking-widest text-gold">Start with one workflow</span>
           <h2 className="text-3xl md:text-4xl font-serif font-light mt-4 mb-6">Tell us where work gets stuck.</h2>
           <p className="text-white/60 font-light leading-relaxed mb-9">We will review the process with you, decide what should change and plan a sensible first project.</p>
-          <a href="https://form.jotform.com/260052273727050" target="_blank" rel="noopener noreferrer"><Button size="lg" variant="gold">Start a conversation <ArrowRight className="inline w-4 h-4 ml-2" /></Button></a>
+          <a href={JOTFORM_UPDATES_URL} target="_blank" rel="noopener noreferrer"><Button size="lg" variant="gold">Start a conversation <ArrowRight className="inline w-4 h-4 ml-2" /></Button></a>
         </div>
       </section>
     </div>
