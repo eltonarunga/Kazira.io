@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, Workflow, BarChart3, CheckCircle2, ExternalLink } from 'lucide-react';
-import Button from '../components/common/Button';
+import { ArrowLeft, ArrowRight, Workflow, BarChart3, CheckCircle2 } from 'lucide-react';
+import SafeExternalLink from '../components/common/SafeExternalLink';
 import { CLINICAL_INTELLIGENCE_URL, JOTFORM_UPDATES_URL } from '../constants';
 
 const sectorContent = {
@@ -69,13 +69,21 @@ const SectorAutomationPage = () => {
             <h1 className="text-4xl md:text-6xl font-serif font-light tracking-tight leading-tight mt-5 mb-7">{content.title}</h1>
             <p className="text-xl text-black/60 font-light leading-relaxed max-w-3xl mb-9">{content.intro}</p>
             <div className="flex flex-wrap gap-4">
-              <a href={JOTFORM_UPDATES_URL} target="_blank" rel="noopener noreferrer"><Button size="lg" variant="gold">Discuss your organisation <ArrowRight className="inline w-4 h-4 ml-2" /></Button></a>
+              <SafeExternalLink
+                href={JOTFORM_UPDATES_URL}
+                className="font-sans font-medium inline-flex items-center justify-center tracking-wide uppercase text-sm px-8 py-4 bg-gold text-white hover:bg-gray-800 border border-gold transition-all duration-200"
+              >
+                Discuss your organisation <ArrowRight className="w-4 h-4 ml-2" aria-hidden="true" />
+              </SafeExternalLink>
               {sector === 'healthcare' && (
-                <a href={CLINICAL_INTELLIGENCE_URL} target="_blank" rel="noopener noreferrer">
-                  <Button size="lg" variant="outline" className="border-gold text-gold hover:bg-gold/10">
-                    Launch Clinical Intelligence MVP <ExternalLink className="inline w-4 h-4 ml-2" />
-                  </Button>
-                </a>
+                <SafeExternalLink
+                  href={CLINICAL_INTELLIGENCE_URL}
+                  showIcon
+                  iconClassName="w-4 h-4 ml-2"
+                  className="font-sans font-medium inline-flex items-center justify-center tracking-wide uppercase text-sm px-8 py-4 border border-gold text-gold hover:bg-gold/10 transition-all duration-200"
+                >
+                  Launch Clinical Intelligence MVP
+                </SafeExternalLink>
               )}
             </div>
           </div>
@@ -98,9 +106,14 @@ const SectorAutomationPage = () => {
               <div className="pt-6 border-t border-gray-200">
                 <span className="text-xs font-mono uppercase tracking-widest text-gold block mb-2">Featured solution:</span>
                 <p className="text-sm text-black/70 mb-4 font-light leading-relaxed">Kazira Clinical Intelligence MVP synthesizes multi-source healthcare data to streamline clinical and administrative decision-making.</p>
-                <a href={CLINICAL_INTELLIGENCE_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-black hover:text-gold font-medium">
-                  Launch Clinical Intelligence MVP <ExternalLink className="w-3.5 h-3.5" />
-                </a>
+                <SafeExternalLink
+                  href={CLINICAL_INTELLIGENCE_URL}
+                  showIcon
+                  iconClassName="w-3.5 h-3.5"
+                  className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-black hover:text-gold font-medium"
+                >
+                  Launch Clinical Intelligence MVP
+                </SafeExternalLink>
               </div>
             )}
           </div>
@@ -130,7 +143,12 @@ const SectorAutomationPage = () => {
           <span className="font-mono text-xs uppercase tracking-widest text-gold">Start with one workflow</span>
           <h2 className="text-3xl md:text-4xl font-serif font-light mt-4 mb-6">Tell us where work gets stuck.</h2>
           <p className="text-white/60 font-light leading-relaxed mb-9">We will review the process with you, decide what should change and plan a sensible first project.</p>
-          <a href={JOTFORM_UPDATES_URL} target="_blank" rel="noopener noreferrer"><Button size="lg" variant="gold">Start a conversation <ArrowRight className="inline w-4 h-4 ml-2" /></Button></a>
+          <SafeExternalLink
+            href={JOTFORM_UPDATES_URL}
+            className="font-sans font-medium inline-flex items-center justify-center tracking-wide uppercase text-sm px-8 py-4 bg-gold text-white hover:bg-gray-800 border border-gold transition-all duration-200"
+          >
+            Start a conversation <ArrowRight className="w-4 h-4 ml-2" aria-hidden="true" />
+          </SafeExternalLink>
         </div>
       </section>
     </div>

@@ -32,16 +32,22 @@ const Header = () => {
     }
   };
 
+  const openUpdatesModal = () => {
+    setIsMobileMenuOpen(false);
+    setIsUpdatesModalOpen(true);
+  };
+
   const renderNavItem = (item: NavItem, isMobile: boolean) => {
     const desktopClass = `text-black/70 hover:text-gold transition-colors duration-200 font-sans text-xs tracking-widest uppercase inline-flex items-center gap-1`;
     const mobileClass = `flex items-center justify-between px-4 py-3 text-sm font-sans tracking-widest uppercase text-black/80 hover:text-gold hover:bg-black/5 transition-colors`;
     const className = isMobile ? mobileClass : desktopClass;
-    
+
     if (item.isPageLink) {
       return (
         <Link
           key={item.name}
           to={item.href}
+          aria-current={location.pathname === item.href ? 'page' : undefined}
           onClick={(e) => handleNavClick(e, item.href, item.isPageLink)}
           className={className}
         >
@@ -67,13 +73,9 @@ const Header = () => {
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-20">
           <KaziraLogo />
-          <nav className="hidden md:flex space-x-8 items-center">
+          <nav aria-label="Primary navigation" className="hidden md:flex space-x-8 items-center">
             {NAV_ITEMS.map((item) => renderNavItem(item, false))}
-            <Button
-              onClick={() => setIsUpdatesModalOpen(true)}
-              variant="gold"
-              size="sm"
-            >
+            <Button onClick={openUpdatesModal} variant="gold" size="sm">
               Get Updates
             </Button>
           </nav>
@@ -82,14 +84,14 @@ const Header = () => {
               type="button"
               aria-expanded={isMobileMenuOpen}
               aria-controls="mobile-navigation"
-              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+              onClick={() => setIsMobileMenuOpen((open) => !open)}
               className="text-black/70 hover:text-gold focus:outline-none p-2 transition-colors"
               aria-label="Toggle navigation menu"
             >
               {isMobileMenuOpen ? (
-                <X className="w-6 h-6" />
+                <X className="w-6 h-6" aria-hidden="true" />
               ) : (
-                <Menu className="w-6 h-6" />
+                <Menu className="w-6 h-6" aria-hidden="true" />
               )}
             </button>
           </div>
@@ -97,23 +99,16 @@ const Header = () => {
       </div>
       <AnimatePresence>
         {isMobileMenuOpen && (
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.2 }}
             className="md:hidden bg-gray-50 border-t border-gray-200 overflow-hidden"
           >
-            <nav id="mobile-navigation" className="px-4 py-4 space-y-2">
+            <nav id="mobile-navigation" aria-label="Mobile navigation" className="px-4 py-4 space-y-2">
               {NAV_ITEMS.map((item) => renderNavItem(item, true))}
-              <Button
-                onClick={() => {
-                  setIsMobileMenuOpen(false);
-                  setIsUpdatesModalOpen(true);
-                }}
-                variant="gold"
-                className="w-full mt-4"
-              >
+              <Button onClick={openUpdatesModal} variant="gold" className="w-full mt-4">
                 Get Updates
               </Button>
             </nav>
@@ -121,9 +116,9 @@ const Header = () => {
         )}
       </AnimatePresence>
 
-      <JotformModal 
-        isOpen={isUpdatesModalOpen} 
-        onClose={() => setIsUpdatesModalOpen(false)} 
+      <JotformModal
+        isOpen={isUpdatesModalOpen}
+        onClose={() => setIsUpdatesModalOpen(false)}
         title="Stay Connected"
         subtitle="Get updates on Kazira automation tools, advisory services and AI learning resources."
       />

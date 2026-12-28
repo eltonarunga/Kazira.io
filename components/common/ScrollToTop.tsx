@@ -1,14 +1,18 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
+import { isValidSectionId } from '../../utils/security';
 
 const ScrollToTop = () => {
   const { pathname, state } = useLocation();
 
   useEffect(() => {
-    const targetId = state?.scrollTo as string | undefined;
+    const candidate =
+      typeof state === 'object' && state !== null && 'scrollTo' in state
+        ? (state as { scrollTo?: unknown }).scrollTo
+        : undefined;
 
-    if (targetId) {
-      document.getElementById(targetId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (isValidSectionId(candidate)) {
+      document.getElementById(candidate)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
       return;
     }
 

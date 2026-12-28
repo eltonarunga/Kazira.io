@@ -1,9 +1,9 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowRight, Workflow, BarChart3, Stethoscope, Building2, MessagesSquare, ExternalLink } from 'lucide-react';
-import Button from '../components/common/Button';
+import { ArrowRight, Workflow, BarChart3, Stethoscope, Building2, MessagesSquare } from 'lucide-react';
 import Card from '../components/common/Card';
+import SafeExternalLink from '../components/common/SafeExternalLink';
 import { CLINICAL_INTELLIGENCE_URL, JOTFORM_UPDATES_URL } from '../constants';
 
 const KaziraAutomatePage = () => {
@@ -22,7 +22,12 @@ const KaziraAutomatePage = () => {
               <span className="inline-block py-1 px-3 rounded-full bg-gold/10 text-gold border border-gold/20 font-mono text-xs uppercase tracking-widest mb-6">Kazira Systems & Intelligence · KarizaX</span>
               <h1 className="text-4xl md:text-6xl font-serif tracking-tight mb-6 text-black">Intelligent systems for better-run organisations.</h1>
               <p className="text-xl md:text-2xl text-black/55 mb-10 font-light leading-relaxed">We help SMEs and healthcare organisations connect their systems, automate routine work and turn operational information into decisions and measurable improvements.</p>
-              <a href={JOTFORM_UPDATES_URL} target="_blank" rel="noopener noreferrer"><Button size="lg" variant="gold" className="w-full sm:w-auto text-lg px-8 py-4">Discuss your workflow <ArrowRight className="ml-2 w-5 h-5 inline" /></Button></a>
+              <SafeExternalLink
+                href={JOTFORM_UPDATES_URL}
+                className="font-sans font-medium inline-flex items-center justify-center tracking-wide uppercase bg-gold text-white hover:bg-gray-800 border border-gold transition-all duration-200 w-full sm:w-auto text-sm px-8 py-4"
+              >
+                Discuss your workflow <ArrowRight className="ml-2 w-5 h-5" aria-hidden="true" />
+              </SafeExternalLink>
               <p className="text-xs text-black/40 mt-5">We assess the process first, then recommend the right level of automation.</p>
             </motion.div>
           </div>
@@ -63,14 +68,14 @@ const KaziraAutomatePage = () => {
               </p>
             </div>
             <div className="relative z-10 flex flex-col sm:flex-row lg:flex-col gap-3 shrink-0">
-              <a
+              <SafeExternalLink
                 href={CLINICAL_INTELLIGENCE_URL}
-                target="_blank"
-                rel="noopener noreferrer"
+                showIcon
+                iconClassName="w-4 h-4"
                 className="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl bg-gold text-white text-xs font-mono uppercase tracking-widest hover:bg-black transition-colors font-medium shadow-sm"
               >
-                Launch Clinical Intelligence MVP <ExternalLink className="w-4 h-4" />
-              </a>
+                Launch Clinical Intelligence MVP
+              </SafeExternalLink>
               <Link
                 to="/automate/healthcare"
                 className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl border border-gray-200 text-black/70 text-xs font-mono uppercase tracking-widest hover:text-black hover:border-black transition-colors text-center"
@@ -106,7 +111,12 @@ const KaziraAutomatePage = () => {
           <MessagesSquare className="w-8 h-8 text-gold mx-auto mb-6" />
           <h2 className="text-3xl md:text-4xl font-serif mb-6">Bring us one process that needs to work better.</h2>
           <p className="text-lg text-white/60 font-light mb-10 max-w-2xl mx-auto">We will help you assess the opportunity and identify a practical first automation project.</p>
-          <a href={JOTFORM_UPDATES_URL} target="_blank" rel="noopener noreferrer"><Button size="lg" variant="gold" className="px-8 py-4 text-lg">Start a conversation</Button></a>
+          <SafeExternalLink
+            href={JOTFORM_UPDATES_URL}
+            className="font-sans font-medium inline-flex items-center justify-center tracking-wide uppercase bg-gold text-white hover:bg-gray-800 border border-gold transition-all duration-200 text-sm px-8 py-4"
+          >
+            Start a conversation
+          </SafeExternalLink>
         </div>
       </section>
     </div>

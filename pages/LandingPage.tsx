@@ -3,19 +3,17 @@ import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight, Workflow, BarChart3, Stethoscope, Building2, Compass,
-  Database, GraduationCap, ExternalLink
+  Database, GraduationCap
 } from 'lucide-react';
 import Button from '../components/common/Button';
 import JotformModal from '../components/common/JotformModal';
+import SafeExternalLink from '../components/common/SafeExternalLink';
 import {
   CLINICAL_INTELLIGENCE_URL,
-  DENTMATCH_KE_URL,
-  DENTSIDE_REMOTE_URL,
-  JINOX_URL,
   JOB_SCANNER_URL,
   KAARB_URL,
   KAZIRA_LEARN_URL,
-  KAZIX_URL,
+  VENTURES,
 } from '../constants';
 
 const LandingPage = () => {
@@ -29,13 +27,6 @@ const LandingPage = () => {
   const sectors = [
     { icon: Stethoscope, title: 'Healthcare (where we start)', body: 'We help clinics with reports, appointment reminders, patient recalls, revenue tracking and stock checks. Doctors and dentists keep making all clinical decisions.' },
     { icon: Building2, title: 'Professional firms and small businesses', body: 'Later, we will bring the same tools to consultants, accountants, lawyers, shops, logistics firms and other businesses that need better records and simpler workflows.' },
-  ];
-
-  const ventures = [
-    { name: 'KaziX', category: 'Skilled labour marketplace', description: 'A marketplace that connects customers and businesses with skilled workers.', href: KAZIX_URL },
-    { name: 'Dentside Remote', category: 'Remote dental care', description: 'Remote dental care that connects patients with dentists for consultations and support.', href: DENTSIDE_REMOTE_URL },
-    { name: 'JinoX AI', category: 'Healthcare AI', description: 'A healthcare AI product we are developing.', href: JINOX_URL },
-    { name: 'DentMatch KE', category: 'Dental jobs marketplace', description: 'A platform connecting dental professionals with career opportunities.', href: DENTMATCH_KE_URL },
   ];
 
   const deliverySteps = [
@@ -93,7 +84,7 @@ const LandingPage = () => {
               <span className="font-mono text-gold text-xs uppercase tracking-widest">Clinical intelligence</span>
               <h3 className="text-3xl font-serif font-light mt-3 mb-4">AI for clinical insight.</h3>
               <p className="text-base text-black/60 font-light leading-relaxed mb-6">Explore Kazira Clinical Intelligence, a dedicated initiative focused on applying AI to clinical workflows and insight.</p>
-              <a href={CLINICAL_INTELLIGENCE_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-black hover:text-gold">Explore Clinical Intelligence <ExternalLink className="w-3 h-3" /></a>
+              <SafeExternalLink href={CLINICAL_INTELLIGENCE_URL} showIcon className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-black hover:text-gold">Explore Clinical Intelligence</SafeExternalLink>
             </div>
           </div>
           <div className="mt-10 flex flex-col sm:flex-row gap-4 items-start">
@@ -158,12 +149,12 @@ const LandingPage = () => {
             <p className="text-lg text-white/65 font-light leading-relaxed">Kazira Ventures builds focused products and marketplaces. Kazira Learn teaches practical AI and data skills.</p>
           </div>
           <div className="grid md:grid-cols-2 xl:grid-cols-4 gap-5">
-            {ventures.map((item) => (
+            {VENTURES.map((item) => (
               <article key={item.name} className="border border-white/15 rounded-2xl p-7">
                 <span className="font-mono text-[10px] uppercase tracking-widest text-gold">{item.category}</span>
                 <h3 className="text-xl font-serif mt-3 mb-3">{item.name}</h3>
                 <p className="text-sm text-white/60 font-light leading-relaxed mb-5">{item.description}</p>
-                <a href={item.href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-gold hover:text-white">Visit product <ExternalLink className="w-3 h-3" /></a>
+                <SafeExternalLink href={item.href} showIcon className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-gold hover:text-white">Visit product</SafeExternalLink>
               </article>
             ))}
           </div>
@@ -174,7 +165,7 @@ const LandingPage = () => {
               <p className="text-white/60 font-light leading-relaxed">Workshops and courses on using AI, automating workflows, reading business data and adopting new technology responsibly.</p>
             </div>
             <div className="lg:text-right">
-              <a href={KAZIRA_LEARN_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm font-mono uppercase tracking-widest text-gold hover:text-white">See learning resources <ExternalLink className="w-4 h-4" /></a>
+              <SafeExternalLink href={KAZIRA_LEARN_URL} showIcon iconClassName="w-4 h-4" className="inline-flex items-center gap-2 text-sm font-mono uppercase tracking-widest text-gold hover:text-white">See learning resources</SafeExternalLink>
             </div>
           </div>
         </div>
@@ -193,8 +184,8 @@ const LandingPage = () => {
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mb-8"><span className="font-mono text-gold text-xs uppercase tracking-widest">Other projects</span><h2 className="text-2xl md:text-3xl font-serif mt-3 mb-4">Related projects</h2><p className="text-sm text-black/55 font-light leading-relaxed">These are not core Kazira services. K-AARB is an independent research project that evaluates AI models.</p></div>
           <div className="flex flex-wrap gap-6 text-sm">
-            <a href={JOB_SCANNER_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 hover:text-gold">Job Disruption Scanner <ExternalLink className="w-3 h-3" /></a>
-            <a href={KAARB_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 hover:text-gold">K-AARB (independent) <ExternalLink className="w-3 h-3" /></a>
+            <SafeExternalLink href={JOB_SCANNER_URL} showIcon className="inline-flex items-center gap-2 hover:text-gold">Job Disruption Scanner</SafeExternalLink>
+            <SafeExternalLink href={KAARB_URL} showIcon className="inline-flex items-center gap-2 hover:text-gold">K-AARB (independent)</SafeExternalLink>
           </div>
         </div>
       </section>

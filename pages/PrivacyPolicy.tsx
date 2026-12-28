@@ -1,6 +1,8 @@
 import React from 'react';
 import { Shield } from 'lucide-react';
 import LegalPageLayout from '../components/layout/LegalPageLayout';
+import SafeExternalLink from '../components/common/SafeExternalLink';
+import { JOTFORM_PRIVACY_URL } from '../constants';
 
 const PrivacyPolicy = () => (
   <LegalPageLayout icon={Shield} title="Privacy Policy" metaLabel="Last reviewed: 17 November 2026">
@@ -13,7 +15,7 @@ const PrivacyPolicy = () => (
           <h2 className="text-2xl font-serif text-black mt-8 mb-4">2. Information submitted through our enquiry form</h2>
           <p>Our enquiry and consultation form is hosted by Jotform and is embedded in, or linked from, this website. The form currently asks for your name, email address, primary purpose, a free-text description of your request, and a verification response. If you submit the form, the information is entered into Jotform's service and made available to the form owner according to the form and account configuration.</p>
           <p>Please provide only information needed for your enquiry. Do not include patient details, health information, or other sensitive personal information in the free-text field.</p>
-          <p>Jotform publishes its own <a href="https://www.jotform.com/privacy/" target="_blank" rel="noopener noreferrer" className="text-black underline hover:text-gold">Privacy Policy</a>. Review it before submitting information through the form. Kazira's Jotform account access, integrations, retention settings, deletion process, and selected data region are still being verified.</p>
+          <p>Jotform publishes its own <SafeExternalLink href={JOTFORM_PRIVACY_URL} className="text-black underline hover:text-gold">Privacy Policy</SafeExternalLink>. Review it before submitting information through the form. Kazira's Jotform account access, integrations, retention settings, deletion process, and selected data region are still being verified.</p>
         </section>
         <section>
           <h2 className="text-2xl font-serif text-black mt-8 mb-4">3. How enquiry information is used</h2>

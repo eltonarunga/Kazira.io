@@ -21,8 +21,9 @@ class ErrorBoundary extends Component<Props, State> {
   }
 
   override componentDidCatch(error: Error, errorInfo: ErrorInfo) {
-    // Capture to console for developer diagnostics without displaying to end users
-    console.error("Application error captured by boundary:", error, errorInfo);
+    if (import.meta.env.DEV) {
+      console.error("Application error captured by boundary:", error, errorInfo);
+    }
   }
 
   handleRefresh = () => {
@@ -30,7 +31,8 @@ class ErrorBoundary extends Component<Props, State> {
   };
 
   handleGoHome = () => {
-    window.location.href = '/#/';
+    this.setState({ hasError: false });
+    window.location.hash = '#/';
   };
 
   override render(): ReactNode {
