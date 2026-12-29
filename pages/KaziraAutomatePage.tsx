@@ -2,7 +2,9 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowRight, Workflow, BarChart3, Stethoscope, Building2, MessagesSquare } from 'lucide-react';
+import { getButtonClassName } from '../components/common/Button';
 import Card from '../components/common/Card';
+import GridBackground from '../components/common/GridBackground';
 import SafeExternalLink from '../components/common/SafeExternalLink';
 import { CLINICAL_INTELLIGENCE_URL, JOTFORM_UPDATES_URL } from '../constants';
 
@@ -15,17 +17,14 @@ const KaziraAutomatePage = () => {
   return (
     <div className="min-h-screen bg-white">
       <section className="bg-white text-black py-20 md:py-32 relative overflow-hidden border-b border-gray-200">
-        <div className="absolute inset-0 opacity-20"><div className="absolute inset-0 bg-[linear-gradient(to_right,#e5e7eb_1px,transparent_1px),linear-gradient(to_bottom,#e5e7eb_1px,transparent_1px)] bg-[size:24px_24px]" /></div>
+        <GridBackground />
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="max-w-4xl mx-auto text-center">
             <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
               <span className="inline-block py-1 px-3 rounded-full bg-gold/10 text-gold border border-gold/20 font-mono text-xs uppercase tracking-widest mb-6">Kazira Systems & Intelligence · KarizaX</span>
               <h1 className="text-4xl md:text-6xl font-serif tracking-tight mb-6 text-black">Intelligent systems for better-run organisations.</h1>
               <p className="text-xl md:text-2xl text-black/55 mb-10 font-light leading-relaxed">We help SMEs and healthcare organisations connect their systems, automate routine work and turn operational information into decisions and measurable improvements.</p>
-              <SafeExternalLink
-                href={JOTFORM_UPDATES_URL}
-                className="font-sans font-medium inline-flex items-center justify-center tracking-wide uppercase bg-gold text-white hover:bg-gray-800 border border-gold transition-all duration-200 w-full sm:w-auto text-sm px-8 py-4"
-              >
+              <SafeExternalLink href={JOTFORM_UPDATES_URL} className={getButtonClassName('gold', 'lg', 'w-full sm:w-auto')}>
                 Discuss your workflow <ArrowRight className="ml-2 w-5 h-5" aria-hidden="true" />
               </SafeExternalLink>
               <p className="text-xs text-black/40 mt-5">We assess the process first, then recommend the right level of automation.</p>
@@ -111,10 +110,7 @@ const KaziraAutomatePage = () => {
           <MessagesSquare className="w-8 h-8 text-gold mx-auto mb-6" />
           <h2 className="text-3xl md:text-4xl font-serif mb-6">Bring us one process that needs to work better.</h2>
           <p className="text-lg text-white/60 font-light mb-10 max-w-2xl mx-auto">We will help you assess the opportunity and identify a practical first automation project.</p>
-          <SafeExternalLink
-            href={JOTFORM_UPDATES_URL}
-            className="font-sans font-medium inline-flex items-center justify-center tracking-wide uppercase bg-gold text-white hover:bg-gray-800 border border-gold transition-all duration-200 text-sm px-8 py-4"
-          >
+          <SafeExternalLink href={JOTFORM_UPDATES_URL} className={getButtonClassName('gold', 'lg')}>
             Start a conversation
           </SafeExternalLink>
         </div>

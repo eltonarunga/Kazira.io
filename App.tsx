@@ -1,5 +1,6 @@
 import React, { lazy, Suspense } from 'react';
 import { HashRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { MotionConfig } from 'framer-motion';
 import Header from './components/layout/Header';
 import Footer from './components/layout/Footer';
 import ErrorBoundary from './components/common/ErrorBoundary';
@@ -18,28 +19,30 @@ const RouteLoading = () => (
 );
 
 const App = () => (
-  <HashRouter>
-    <ScrollToTop />
-    <div className="flex min-h-screen flex-col bg-white">
-      <Header />
-      <main className="flex-grow">
-        <ErrorBoundary>
-          <Suspense fallback={<RouteLoading />}>
-            <Routes>
-              <Route path="/" element={<LandingPage />} />
-              <Route path="/home" element={<Navigate to="/" replace />} />
-              <Route path="/automate" element={<KaziraAutomatePage />} />
-              <Route path="/automate/:sector" element={<SectorAutomationPage />} />
-              <Route path="/terms" element={<TermsOfService />} />
-              <Route path="/privacy" element={<PrivacyPolicy />} />
-              <Route path="*" element={<Navigate to="/" replace />} />
-            </Routes>
-          </Suspense>
-        </ErrorBoundary>
-      </main>
-      <Footer />
-    </div>
-  </HashRouter>
+  <MotionConfig reducedMotion="user">
+    <HashRouter>
+      <ScrollToTop />
+      <div className="flex min-h-screen flex-col bg-white">
+        <Header />
+        <main className="flex-grow">
+          <ErrorBoundary>
+            <Suspense fallback={<RouteLoading />}>
+              <Routes>
+                <Route path="/" element={<LandingPage />} />
+                <Route path="/home" element={<Navigate to="/" replace />} />
+                <Route path="/automate" element={<KaziraAutomatePage />} />
+                <Route path="/automate/:sector" element={<SectorAutomationPage />} />
+                <Route path="/terms" element={<TermsOfService />} />
+                <Route path="/privacy" element={<PrivacyPolicy />} />
+                <Route path="*" element={<Navigate to="/" replace />} />
+              </Routes>
+            </Suspense>
+          </ErrorBoundary>
+        </main>
+        <Footer />
+      </div>
+    </HashRouter>
+  </MotionConfig>
 );
 
 export default App;

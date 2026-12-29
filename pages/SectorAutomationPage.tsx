@@ -1,6 +1,8 @@
 import React from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, Workflow, BarChart3, CheckCircle2 } from 'lucide-react';
+import { getButtonClassName } from '../components/common/Button';
+import GridBackground from '../components/common/GridBackground';
 import SafeExternalLink from '../components/common/SafeExternalLink';
 import { CLINICAL_INTELLIGENCE_URL, JOTFORM_UPDATES_URL } from '../constants';
 
@@ -61,7 +63,7 @@ const SectorAutomationPage = () => {
   return (
     <div className="min-h-screen bg-white text-black">
       <section className="py-20 md:py-28 border-b border-gray-100 relative overflow-hidden">
-        <div className="absolute inset-0 opacity-20 pointer-events-none"><div className="absolute inset-0 bg-[linear-gradient(to_right,#e5e7eb_1px,transparent_1px),linear-gradient(to_bottom,#e5e7eb_1px,transparent_1px)] bg-[size:24px_24px]" /></div>
+        <GridBackground />
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative">
           <Link to="/automate" className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-black/50 hover:text-gold mb-10"><ArrowLeft className="w-4 h-4" /> Kazira Systems & Intelligence</Link>
           <div className="max-w-4xl">
@@ -69,10 +71,7 @@ const SectorAutomationPage = () => {
             <h1 className="text-4xl md:text-6xl font-serif font-light tracking-tight leading-tight mt-5 mb-7">{content.title}</h1>
             <p className="text-xl text-black/60 font-light leading-relaxed max-w-3xl mb-9">{content.intro}</p>
             <div className="flex flex-wrap gap-4">
-              <SafeExternalLink
-                href={JOTFORM_UPDATES_URL}
-                className="font-sans font-medium inline-flex items-center justify-center tracking-wide uppercase text-sm px-8 py-4 bg-gold text-white hover:bg-gray-800 border border-gold transition-all duration-200"
-              >
+              <SafeExternalLink href={JOTFORM_UPDATES_URL} className={getButtonClassName('gold', 'lg')}>
                 Discuss your organisation <ArrowRight className="w-4 h-4 ml-2" aria-hidden="true" />
               </SafeExternalLink>
               {sector === 'healthcare' && (
@@ -80,7 +79,7 @@ const SectorAutomationPage = () => {
                   href={CLINICAL_INTELLIGENCE_URL}
                   showIcon
                   iconClassName="w-4 h-4 ml-2"
-                  className="font-sans font-medium inline-flex items-center justify-center tracking-wide uppercase text-sm px-8 py-4 border border-gold text-gold hover:bg-gold/10 transition-all duration-200"
+                  className={getButtonClassName('outline', 'lg', 'border-gold text-gold hover:bg-gold/10 hover:text-gold')}
                 >
                   Launch Clinical Intelligence MVP
                 </SafeExternalLink>
@@ -143,10 +142,7 @@ const SectorAutomationPage = () => {
           <span className="font-mono text-xs uppercase tracking-widest text-gold">Start with one workflow</span>
           <h2 className="text-3xl md:text-4xl font-serif font-light mt-4 mb-6">Tell us where work gets stuck.</h2>
           <p className="text-white/60 font-light leading-relaxed mb-9">We will review the process with you, decide what should change and plan a sensible first project.</p>
-          <SafeExternalLink
-            href={JOTFORM_UPDATES_URL}
-            className="font-sans font-medium inline-flex items-center justify-center tracking-wide uppercase text-sm px-8 py-4 bg-gold text-white hover:bg-gray-800 border border-gold transition-all duration-200"
-          >
+          <SafeExternalLink href={JOTFORM_UPDATES_URL} className={getButtonClassName('gold', 'lg')}>
             Start a conversation <ArrowRight className="w-4 h-4 ml-2" aria-hidden="true" />
           </SafeExternalLink>
         </div>

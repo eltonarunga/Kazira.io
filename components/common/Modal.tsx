@@ -14,6 +14,27 @@ export interface ModalProps {
 const FOCUSABLE_SELECTOR =
   'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), iframe, [contenteditable="true"], [tabindex]:not([tabindex="-1"])';
 
+const BACKDROP_VARIANTS = {
+  visible: { opacity: 1 },
+  hidden: { opacity: 0 },
+};
+
+const MODAL_VARIANTS = {
+  hidden: { y: 20, opacity: 0, scale: 0.97 },
+  visible: {
+    y: 0,
+    opacity: 1,
+    scale: 1,
+    transition: { duration: 0.25, ease: 'easeOut' as const },
+  },
+  exit: {
+    y: 20,
+    opacity: 0,
+    scale: 0.97,
+    transition: { duration: 0.2, ease: 'easeIn' as const },
+  },
+};
+
 const Modal: React.FC<ModalProps> = ({
   isOpen,
   onClose,
@@ -24,6 +45,11 @@ const Modal: React.FC<ModalProps> = ({
   const [mounted, setMounted] = useState(false);
   const titleId = useId();
   const dialogRef = useRef<HTMLDivElement>(null);
+  const onCloseRef = useRef(onClose);
+
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  }, [onClose]);
 
   useEffect(() => {
     setMounted(true);
@@ -53,7 +79,7 @@ const Modal: React.FC<ModalProps> = ({
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         event.preventDefault();
-        onClose();
+        onCloseRef.current();
         return;
       }
 
@@ -84,28 +110,7 @@ const Modal: React.FC<ModalProps> = ({
       document.body.style.overflow = originalOverflow;
       previouslyFocused?.focus();
     };
-  }, [isOpen, mounted, onClose]);
-
-  const backdropVariants = {
-    visible: { opacity: 1 },
-    hidden: { opacity: 0 },
-  };
-
-  const modalVariants = {
-    hidden: { y: 20, opacity: 0, scale: 0.97 },
-    visible: {
-      y: 0,
-      opacity: 1,
-      scale: 1,
-      transition: { duration: 0.25, ease: 'easeOut' as const },
-    },
-    exit: {
-      y: 20,
-      opacity: 0,
-      scale: 0.97,
-      transition: { duration: 0.2, ease: 'easeIn' as const },
-    },
-  };
+  }, [isOpen, mounted]);
 
   if (!mounted || typeof document === 'undefined') {
     return null;
@@ -118,7 +123,7 @@ const Modal: React.FC<ModalProps> = ({
           <motion.div
             aria-hidden="true"
             className="fixed inset-0 bg-black/80 backdrop-blur-sm transition-opacity"
-            variants={backdropVariants}
+            variants={BACKDROP_VARIANTS}
             initial="hidden"
             animate="visible"
             exit="hidden"
@@ -133,7 +138,7 @@ const Modal: React.FC<ModalProps> = ({
               aria-labelledby={titleId}
               tabIndex={-1}
               className={`relative w-full ${maxWidthClassName} bg-white text-left align-middle shadow-2xl rounded-2xl border border-gray-200 overflow-hidden flex flex-col my-auto max-h-[92vh] focus:outline-none`}
-              variants={modalVariants}
+              variants={MODAL_VARIANTS}
               initial="hidden"
               animate="visible"
               exit="exit"

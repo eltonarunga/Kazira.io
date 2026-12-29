@@ -13,6 +13,17 @@ export default defineConfig({
   },
   build: {
     sourcemap: false,
+    rolldownOptions: {
+      output: {
+        codeSplitting: {
+          groups: [
+            { name: 'react-vendor', test: /node_modules[\\/](react|react-dom|scheduler)[\\/]/, priority: 30 },
+            { name: 'router-vendor', test: /node_modules[\\/](react-router|react-router-dom)[\\/]/, priority: 20 },
+            { name: 'motion-vendor', test: /node_modules[\\/]framer-motion[\\/]/, priority: 10 },
+          ],
+        },
+      },
+    },
   },
   plugins: [react(), tailwindcss()],
   resolve: {
